@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>SKY RUSH: Tactical Pulse — Esports Booth Mini-Game</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="booth-shell">
+    <header class="topbar">
+      <div class="brand">
+        <span class="pulse-dot"></span>
+        <div>
+          <h1>SKY RUSH <span>TACTICAL PULSE</span></h1>
+          <p class="subtitle">45-Second Live Esports Booth Reflex Challenge</p>
+        </div>
+      </div>
+      <div class="top-controls">
+        <button id="spectatorBtn" class="chip-btn" type="button">SPECTATOR HUD</button>
+        <button id="soundBtn" class="chip-btn active" type="button">SFX: ON</button>
+        <button id="attractBtn" class="chip-btn" type="button">ATTRACT DEMO</button>
+      </div>
+    </header>
+
+    <main class="arena-grid">
+      <section class="stage-wrap">
+        <div class="hud-bar">
+          <div class="hud-metric">
+            <span class="label">SCORE</span>
+            <strong id="scoreVal">0</strong>
+          </div>
+          <div class="hud-metric">
+            <span class="label">PHASE</span>
+            <strong id="phaseVal">READY</strong>
+          </div>
+          <div class="hud-metric">
+            <span class="label">COMBO</span>
+            <strong id="comboVal">x1</strong>
+          </div>
+          <div class="hud-metric">
+            <span class="label">AVG REACT</span>
+            <strong id="reactVal">-- ms</strong>
+          </div>
+          <div class="hud-metric timer-box">
+            <span class="label">TIME</span>
+            <strong id="timeVal">45.0s</strong>
+          </div>
+        </div>
+
+        <div class="canvas-holder">
+          <canvas id="gameCanvas" width="960" height="580"></canvas>
+
+          <div id="startOverlay" class="overlay visible">
+            <div class="overlay-card">
+              <div class="badge">LIVE EVENT BOOTH EDITION</div>
+              <h2>45 SECONDS TO PROVE YOUR REFLEX</h2>
+              <p class="lead">Three rapid-fire esports drills designed for tournament booth lines. Click, tap, or press <kbd>SPACE</kbd>.</p>
+              <div class="phase-cards">
+                <div class="phase-card">
+                  <span class="p-num">01</span>
+                  <strong>FLICK PULSE (15s)</strong>
+                  <span>Tap cyan &amp; gold targets. Avoid red decoys.</span>
+                </div>
+                <div class="phase-card">
+                  <span class="p-num">02</span>
+                  <strong>SMITE LOCK (15s)</strong>
+                  <span>Hit <kbd>SPACE</kbd> or tap inside the golden HP execute zone.</span>
+                </div>
+                <div class="phase-card">
+                  <span class="p-num">03</span>
+                  <strong>OVERDRIVE (15s)</strong>
+                  <span>Rapid-fire hybrid targets with 2x fever multiplier.</span>
+                </div>
+              </div>
+              <button id="startBtn" class="cta-btn" type="button">START 45s CHALLENGE</button>
+              <p class="hint">Idle for 12s triggers automatic Booth Attract Mode</p>
+            </div>
+          </div>
+
+          <div id="resultOverlay" class="overlay">
+            <div class="overlay-card result-card">
+              <div id="tierBadge" class="badge">CHALLENGER TIER</div>
+              <h2 id="finalScoreText">0 PTS</h2>
+              <div class="result-stats">
+                <div><span>ACCURACY</span><strong id="finalAcc">0%</strong></div>
+                <div><span>MAX COMBO</span><strong id="finalCombo">x1</strong></div>
+                <div><span>AVG REACTION</span><strong id="finalReact">0 ms</strong></div>
+              </div>
+              <div class="initials-row">
+                <label for="initialsInput">BOOTH TAG (3 CHARS)</label>
+                <input id="initialsInput" type="text" maxlength="3" value="C9X" autocomplete="off" />
+                <button id="saveScoreBtn" class="cta-btn small" type="button">SAVE TO BOARD</button>
+              </div>
+              <button id="replayBtn" class="ghost-btn" type="button">PLAY AGAIN (INSTANT)</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <aside class="sidebar">
+        <div class="panel">
+          <div class="panel-head">
+            <h3>BOOTH LEADERBOARD</h3>
+            <button id="resetBoardBtn" class="tiny-btn" type="button">RESET</button>
+          </div>
+          <ol id="leaderboardList" class="leaderboard"></ol>
+        </div>
+
+        <div class="panel telemetry-panel">
+          <h3>LIVE TELEMETRY</h3>
+          <div class="tel-row"><span>Mode</span><strong id="modeState">STANDBY</strong></div>
+          <div class="tel-row"><span>Hits / Misses</span><strong id="hitMissVal">0 / 0</strong></div>
+          <div class="tel-row"><span>Smite Steals</span><strong id="smiteVal">0</strong></div>
+          <div class="tel-row"><span>Peak Streak</span><strong id="streakVal">0</strong></div>
+          <div class="progress-track">
+            <div id="feverBar" class="progress-fill"></div>
+          </div>
+          <p class="tel-note">Built for instant 45s tournament booth turnover with zero install, zero lag, and offline persistence.</p>
+        </div>
+      </aside>
+    </main>
+  </div>
+  <script src="game.js"></script>
+</body>
+</html>
